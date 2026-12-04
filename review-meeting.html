@@ -574,7 +574,7 @@
       if (nextPage >= 0 && nextPage < pages.length) goPage(prefix, nextPage);
     }
 
-    function loadMeetingGallery(prefix, photoCount, webpCount) {
+    function loadMeetingGallery(prefix, photoCount) {
       const grid = document.querySelector('.gallery-grid[data-gallery="' + prefix + '"]');
       if (!grid) return;
 
@@ -585,8 +585,7 @@
         }
 
         const number = String(index + 1).padStart(2, '0');
-        const extension = index < webpCount ? 'webp' : 'jpg';
-        const src = 'images/' + prefix + '-meeting/photo' + (index + 1) + '.' + extension;
+        const src = 'images/' + prefix + '-meeting/photo' + (index + 1) + '.webp';
         const image = document.createElement('img');
         image.src = src;
         image.alt = 'Страница ' + number;
@@ -604,8 +603,8 @@
       });
     }
 
-    loadMeetingGallery('lena', 11, 9);
-    loadMeetingGallery('vasilina', 9, 8);
+    loadMeetingGallery('lena', 11);
+    loadMeetingGallery('vasilina', 9);
     rebuildGalleryPages('lena', 6);
     rebuildGalleryPages('vasilina', 6);
 
