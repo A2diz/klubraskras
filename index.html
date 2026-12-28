@@ -3,243 +3,162 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Клуб раскрасок</title>
+  <meta name="theme-color" content="#fffaf3" />
+  <meta name="description" content="Небольшой клуб раскрасок: уютные встречи, творческие челленджи и страницы, раскрашенные вместе." />
+  <title>Клуб раскрасок — рисуем вместе</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <!-- NAVIGATION -->
-  <nav class="nav" id="nav">
-    <a href="index.html" class="nav-logo">Клуб <em>Раскрасок</em></a>
+<body class="home-page">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <nav class="nav" id="nav" aria-label="Главная навигация">
+    <a href="index.html" class="nav-logo">Клуб <em>Раскрасок</em><span class="logo-sparkle" aria-hidden="true">✳</span></a>
     <ul class="nav-links">
-      <li><a href="#about">О нас</a></li>
-      <li><a href="#books">Раскраски</a></li>
+      <li><a href="#about">Про клуб</a></li>
+      <li><a href="#gallery">Наши работы</a></li>
+      <li><a href="#books">Книги</a></li>
       <li><a href="#naming">Название</a></li>
-      <li><a href="#join">Вступить</a></li>
     </ul>
-    <button class="nav-burger" id="nav-burger" aria-label="Меню">
+    <a class="nav-join" href="#join">К нам <span aria-hidden="true">↗</span></a>
+    <button class="nav-burger" id="nav-burger" type="button" aria-label="Открыть меню" aria-controls="nav-mobile" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </nav>
 
-  <!-- MOBILE MENU -->
-  <div class="nav-mobile" id="nav-mobile">
-    <a href="#about" class="nav-mobile-link">О нас</a>
-    <a href="#books" class="nav-mobile-link">Раскраски</a>
+  <div class="nav-mobile" id="nav-mobile" aria-label="Мобильная навигация">
+    <a href="#about" class="nav-mobile-link">Про клуб</a>
+    <a href="#gallery" class="nav-mobile-link">Наши работы</a>
+    <a href="#books" class="nav-mobile-link">Книги</a>
     <a href="#naming" class="nav-mobile-link">Предложить название</a>
     <a href="#join" class="nav-mobile-link">Вступить в клуб</a>
   </div>
 
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-bg"></div>
-    <div class="emoji-layer" aria-hidden="true">
-      <span class="e e1">🎨</span>
-      <span class="e e2">🖌️</span>
-      <span class="e e3">🌸</span>
-      <span class="e e4">💛</span>
-      <span class="e e5">👩‍🎨</span>
-      <span class="e e6">🖍️</span>
-      <span class="e e7">💜</span>
-      <span class="e e8">🌷</span>
-      <span class="e e9">🎨</span>
-      <span class="e e10">💗</span>
-      <span class="e e11">✏️</span>
-      <span class="e e12">🌸</span>
-      <span class="e e13">🖌️</span>
-      <span class="e e14">💛</span>
-    </div>
-    <div class="hero-content">
-      <p class="hero-since">с 20 июня 2025 года</p>
-      <h1 class="hero-title">Клуб<br /><em>Раскрасок</em></h1>
-      <p class="hero-sub">Краски. Истории.<br />Встречаемся, раскрашиваем, вдохновляем друг друга 💜</p>
-      <a href="#join" class="btn-hero">Вступить в клуб</a>
-    </div>
-    <div class="hero-scroll-hint">↓</div>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="about" id="about">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-text">
-          <span class="section-tag">О нас</span>
-          <h2>Маленький клуб<br />с большой душой</h2>
-          <p>Мы — небольшой клуб любителей раскрасок, основанный <strong>20 июня 2025 года</strong>. Пока нас <strong>двое, и мы ищем третью</strong>✨</p>
-          <p>На каждой встрече мы обсуждаем страничку, которую раскрасили дома, иногда рисуем прямо вместе — дополняем старую или начинаем новую.</p>
-          <p>Для каждой картинки мы придумываем <strong>челленджи</strong>: только карандашами, только красками, не более трёх цветов... Это делает процесс игрой, а не обязанностью.</p>
-          <div class="about-chips">
-            <span>🖍️ Только карандаши</span>
-            <span>🎨 Только краски</span>
-            <span>🌈 Три цвета</span>
-            <span>✨ Маркеры</span>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg"></div>
+      <div class="hero-grain" aria-hidden="true"></div>
+      <div class="emoji-layer" aria-hidden="true">
+        <span class="e e1">✳</span><span class="e e2">✎</span><span class="e e3">✿</span>
+        <span class="e e4">✳</span><span class="e e5">✿</span><span class="e e6">✎</span>
+        <span class="e e7">✳</span><span class="e e8">✿</span><span class="e e9">✎</span>
+        <span class="e e10">✳</span><span class="e e11">✿</span><span class="e e12">✎</span>
+      </div>
+      <div class="hero-layout container">
+        <div class="hero-content">
+          <p class="hero-since"><span class="tiny-star">✳</span> вместе с 20 июня 2025 года</p>
+          <h1 class="hero-title" id="hero-title">Краски,<br /><em>истории</em><br />и мы</h1>
+          <p class="hero-sub">Небольшой клуб, где встречаются, раскрашивают и вдохновляют друг друга. Здесь каждой странице рады — даже той, которую ещё не закончили.</p>
+          <div class="hero-actions">
+            <a href="#join" class="btn-hero">Хочу к вам <span aria-hidden="true">↗</span></a>
+            <a class="hero-secondary" href="#gallery">Посмотреть работы <span aria-hidden="true">↓</span></a>
           </div>
+          <div class="hero-note"><span class="note-avatars" aria-hidden="true"><i>Л</i><i>В</i></span><span>Сейчас нас двое —<br />и мы рады новым друзьям</span></div>
         </div>
-        <div class="about-visual">
-          <div class="about-card">
-            <div class="about-card-icon">📅</div>
-            <div>
-              <strong>Ближайшая встреча</strong>
-              <p>В середине октября </p>
-            </div>
-          </div>
-          <div class="about-card">
-            <div class="about-card-icon">💻</div>
-            <div>
-              <strong>Формат</strong>
-              <p>Онлайн (иногда офлайн — Омск, кафе или в гостях)</p>
-            </div>
-          </div>
-          <div class="about-card">
-            <div class="about-card-icon">👥</div>
-            <div>
-              <strong>Участники</strong>
-              <p>2 человека (пока!)</p>
-            </div>
-          </div>
+        <div class="hero-art" aria-label="Маскоты клуба рисуют и раскрашивают вместе">
+          <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+          <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+          <div class="hero-sticker sticker-top" aria-hidden="true">время<br />для себя</div>
+          <figure class="mascot-frame">
+            <img src="images/club-mascots-v2.png" alt="Две взрослые подруги: рыжая и кудрявая в очках, улыбаются, раскрашивая страницы за столом" fetchpriority="high" />
+            <figcaption><span>Наши маскоты</span><span aria-hidden="true">✿</span></figcaption>
+          </figure>
+          <div class="hero-sticker sticker-bottom" aria-hidden="true"><span>✎</span> карандаши<br />наготове</div>
+          <span class="hero-doodle doodle-pencil" aria-hidden="true"></span>
+          <span class="hero-doodle doodle-flower" aria-hidden="true"></span>
+          <span class="hero-doodle doodle-palette" aria-hidden="true"></span>
+          <span class="hero-doodle doodle-stars" aria-hidden="true"></span>
         </div>
       </div>
-    </div>
-  </section>
+      <div class="hero-scroll-hint" aria-hidden="true"><span></span>листай дальше</div>
+    </section>
 
-  <!-- BOOKS -->
-  <section class="books" id="books">
-    <div class="container">
-      <span class="section-tag">Наши раскраски</span>
-      <h2>Что мы рисуем</h2>
-      <div class="books-grid">
-
-        <!-- Book 1 — completed -->
-        <div class="book-card done">
-          <div class="book-badge">✅ Завершена</div>
-          <div class="book-img-wrap">
-            <img src="book1.png" alt="Убийство за чашечкой чая" />
-          </div>
-          <div class="book-info">
-            <h3>Убийство за чашечкой чая</h3>
-            <p>Детективная раскраска для настоящих сыщиков. Мы полностью завершили эту раскраску — детективная атмосфера и уютные бабули-сыщицы покорили наши сердца 🕵️</p>
-            <div class="book-buttons"><a href="review-tea.html" class="btn-review">Листать страницы</a><a href="https://ozon.ru/t/fIJkJTm" target="_blank" rel="noopener" class="btn-outline">Купить на Ozon →</a></div>
-          </div>
-        </div>
-
-        <!-- Book 2 — in progress -->
-        <div class="book-card active">
-          <div class="book-badge progress">🎨 В процессе</div>
-          <div class="book-img-wrap">
-            <img src="book2.png" alt="История одной встречи" />
-          </div>
-          <div class="book-info">
-            <h3>История одной встречи</h3>
-            <p class="book-author">Виктория Маслакова</p>
-            <p>Романтичная раскраска о любви с первого взгляда🌷</p>
-            <div class="challenge-box">
-              <span class="challenge-label">Текущий челлендж</span>
-              <p>Раскрашиваем акриловыми маркерами, встреча 6 декабря</p>
-            </div>
-            <div class="book-buttons"><a href="review-meeting.html" class="btn-review">Листать страницы</a><a href="https://ozon.ru/t/7WxLxIC" target="_blank" rel="noopener" class="btn-outline">Купить на Ozon →</a></div>
-          </div>
-        </div>
-
+    <div class="ticker" aria-label="Карандаши, маркеры, хорошие истории">
+      <div class="ticker-track" aria-hidden="true">
+        <span>Карандаши</span><b>✳</b><span>Маркеры</span><b>✳</b><span>Хорошие истории</span><b>✳</b><span>Встречи без спешки</span><b>✳</b><span>Карандаши</span><b>✳</b><span>Маркеры</span><b>✳</b><span>Хорошие истории</span><b>✳</b><span>Встречи без спешки</span><b>✳</b>
       </div>
     </div>
-  </section>
 
-  <!-- NAME PROPOSAL -->
-  <section class="naming" id="naming">
-    <div class="container">
-      <div class="naming-inner">
-        <div class="naming-deco" aria-hidden="true">🏷️</div>
-        <span class="section-tag light">Помоги нам!</span>
-        <h2>У нас нет названия... <em>пока</em></h2>
-        <p>Есть идеи как можно назвать наш клуб? Присылай любые свои идеи от банальных до сумасшедших — и мы выберем самое лучшее предложение и увековечим имя автора!</p>
+    <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-heading gallery-heading reveal">
+          <div><span class="section-tag">Страницы с историей</span><h2 id="gallery-title">Вот что у нас<br /><em>получилось</em></h2></div>
+          <p>Одна и та же раскраска — совсем разные цвета и настроение. Загляни поближе: тут можно листать наши целые книжные истории.</p>
+        </div>
+        <div class="gallery-grid">
+          <a class="gallery-card gallery-card-tall reveal" href="review-tea.html" aria-label="Смотреть раскрашенные страницы книги «Убийство за чашечкой чая»">
+            <div class="gallery-photo"><img src="images/lena/lena-02.webp" alt="Две бабули-сыщицы сидят за столом с чашками чая — работа Лены" loading="lazy" /></div>
+            <span class="gallery-index">01 / история</span><div class="gallery-caption"><span>Детектив за чашечкой чая</span><span class="gallery-arrow" aria-hidden="true">↗</span></div>
+          </a>
+          <a class="gallery-card gallery-card-offset reveal" href="review-meeting.html" aria-label="Смотреть раскрашенные страницы книги «История одной встречи»">
+            <div class="gallery-photo"><img src="images/vasilina-meeting/photo1.webp" alt="Раскрашенная страница из книги «История одной встречи»" loading="lazy" /></div>
+            <span class="gallery-index">02 / история</span><div class="gallery-caption"><span>История одной встречи</span><span class="gallery-arrow" aria-hidden="true">↗</span></div>
+          </a>
+          <div class="gallery-aside reveal"><span class="aside-doodle" aria-hidden="true">✿</span><p>Не нужно уметь рисовать. Нужно только выбрать цвет, который сегодня нравится.</p><a href="#join">Расскажем, как всё устроено <span aria-hidden="true">→</span></a><div class="aside-color-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="container about-layout">
+        <div class="about-text reveal">
+          <span class="section-tag">Знакомимся</span>
+          <h2 id="about-title">Маленький клуб<br />с большой душой</h2>
+          <p>Мы — небольшой клуб любителей раскрасок, основанный <strong>20 июня 2025 года</strong>. Пока нас двое, и мы ищем третью ✨</p>
+          <p>На встречах обсуждаем страницы, которые раскрасили дома, а иногда рисуем вместе — дополняем старую или начинаем новую.</p>
+          <p>Придумываем челленджи: только карандаши, только краски или не больше трёх цветов. Так раскрашивание становится игрой, а не обязанностью.</p>
+          <div class="about-chips"><span>🖍️ Карандаши</span><span>🎨 Краски</span><span>🌈 Три цвета</span><span>✨ Маркеры</span></div>
+        </div>
+        <div class="about-visual reveal">
+          <div class="about-card about-card-meeting"><span class="about-card-icon" aria-hidden="true">✳</span><div><strong>Когда встречаемся</strong><p>Ближайшую встречу и детали расскажем в Telegram</p></div></div>
+          <div class="about-card"><span class="about-card-icon" aria-hidden="true">⌂</span><div><strong>Как встречаемся</strong><p>Чаще онлайн. Иногда офлайн в Омске — в кафе или в гостях</p></div></div>
+          <div class="about-card"><span class="about-card-icon" aria-hidden="true">♡</span><div><strong>Кто может прийти</strong><p>Все, кому хочется раскрашивать в хорошей компании</p></div></div>
+          <a class="about-card-link" href="https://t.me/plack14" target="_blank" rel="noopener">Спросить про встречу <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="books" id="books" aria-labelledby="books-title">
+      <div class="container">
+        <div class="section-heading books-heading reveal"><div><span class="section-tag">Сейчас на столе</span><h2 id="books-title">Наши раскраски</h2></div><p>Листаем, выбираем цвета и собираем из каждой книги свою маленькую историю.</p></div>
+        <div class="books-grid">
+          <article class="book-card done reveal">
+            <div class="book-badge">Готовая история <span>✳</span></div>
+            <a class="book-img-wrap" href="review-tea.html" aria-label="Листать страницы раскраски про чаепитие"><img src="book1.png" alt="Убийство за чашечкой чая" loading="lazy" /></a>
+            <div class="book-info"><span class="book-kicker">Раскраска-детектив</span><h3>Убийство за чашечкой чая</h3><p>Детективная раскраска для настоящих сыщиков. Бабули-сыщицы и уютная атмосфера покорили наши сердца.</p><div class="book-buttons"><a href="review-tea.html" class="btn-review">Листать страницы <span aria-hidden="true">↗</span></a><a href="https://ozon.ru/t/fIJkJTm" class="btn-outline" target="_blank" rel="noopener">Найти на Ozon ↗</a></div></div>
+          </article>
+          <article class="book-card active reveal">
+            <div class="book-badge progress">Рисуем сейчас <span>✎</span></div>
+            <a class="book-img-wrap" href="review-meeting.html" aria-label="Листать страницы раскраски «История одной встречи»"><img src="book2.png" alt="История одной встречи" loading="lazy" /></a>
+            <div class="book-info"><span class="book-kicker">Виктория Маслакова · про любовь</span><h3>История одной встречи</h3><p>Романтичная раскраска о любви с первого взгляда 🌷</p><div class="challenge-box"><span class="challenge-label">Наш творческий челлендж</span><p>Раскрашиваем акриловыми маркерами — смело и ярко.</p></div><div class="book-buttons"><a href="review-meeting.html" class="btn-review">Листать страницы <span aria-hidden="true">↗</span></a><a href="https://ozon.ru/t/7WxLxIC" class="btn-outline" target="_blank" rel="noopener">Найти на Ozon ↗</a></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="naming" id="naming" aria-labelledby="naming-title">
+      <div class="naming-scribble" aria-hidden="true">✳　✎　✿　✧</div>
+      <div class="container"><div class="naming-inner reveal"><span class="section-tag light">Помоги придумать</span><h2 id="naming-title">У нас ещё нет названия…<br /><em>пока что!</em></h2><p>Есть идея от милой до совершенно сумасшедшей? Присылай — мы выберем лучшее и увековечим имя автора.</p>
         <form class="name-form" action="https://formspree.io/f/xlgpzerj" method="POST">
-          <input type="hidden" name="_subject" value="Предложение названия клуба раскрасок" />
-          <input type="hidden" name="_replyto" value="eavrublevskaya@gmail.com" />
-          <input type="hidden" name="email" value="eavrublevskaya@gmail.com" />
-          <div class="form-row">
-            <input type="text" name="club_name" placeholder="Твой вариант названия клуба..." required />
-            <input type="text" name="author" placeholder="Твоё имя (необязательно)" />
-          </div>
-          <textarea name="message" placeholder="Почему именно это название? (необязательно)" rows="3"></textarea>
-          <button type="submit" class="btn-submit">Предложить название 💌</button>
-          <p class="form-note">Потом проведем всеобщее голосование за название клуба! ✨</p>
+          <input type="hidden" name="_subject" value="Предложение названия клуба раскрасок" /><input type="hidden" name="_replyto" value="eavrublevskaya@gmail.com" /><input type="hidden" name="email" value="eavrublevskaya@gmail.com" />
+          <div class="form-row"><label class="sr-only" for="club-name">Вариант названия клуба</label><input id="club-name" type="text" name="club_name" placeholder="Как назовём клуб?" required /><label class="sr-only" for="author-name">Твоё имя</label><input id="author-name" type="text" name="author" placeholder="Твоё имя (по желанию)" /></div>
+          <label class="sr-only" for="name-message">Почему нравится это название</label><textarea id="name-message" name="message" placeholder="Почему оно тебе нравится? (по желанию)" rows="3"></textarea>
+          <button type="submit" class="btn-submit">Отправить идею <span aria-hidden="true">♡</span></button><p class="form-note">Потом устроим голосование за имя клуба ✨</p>
         </form>
+      </div></div>
+    </section>
+
+    <section class="join" id="join" aria-labelledby="join-title">
+      <div class="container join-layout"><div class="join-intro reveal"><span class="section-tag">Твоё место за столом</span><h2 id="join-title">Порисуем<br /><em>вместе?</em></h2><p>Всё просто: познакомимся, выберем страницу и будем раскрашивать в своём темпе.</p><a href="https://t.me/plack14" target="_blank" rel="noopener" class="btn-tg"><span aria-hidden="true">↗</span> Написать Лене в Telegram</a></div>
+        <div class="join-steps reveal"><div class="step"><div class="step-num">01</div><div class="step-text"><strong>Выбирай раскраску</strong><p>Сейчас вместе рисуем «Историю одной встречи» — но можно сначала просто познакомиться.</p></div></div><div class="step"><div class="step-num">02</div><div class="step-text"><strong>Напиши Лене</strong><p>Обсудим детали, ответим на вопросы и познакомимся.</p></div></div><div class="step"><div class="step-num">03</div><div class="step-text"><strong>Приходи как есть</strong><p>Встречаемся онлайн, а иногда — офлайн в Омске. Навыки художника не нужны.</p></div></div></div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- JOIN -->
-  <section class="join" id="join">
-    <div class="container">
-      <span class="section-tag">Вступление</span>
-      <h2>Хочешь рисовать с нами?</h2>
-      <div class="join-steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-text">
-            <strong>Купи раскраску</strong>
-            <p>Приобрети раскраску, которую мы сейчас рисуем — <em>«История одной встречи»</em></p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-text">
-            <strong>Напиши Лене</strong>
-            <p>Свяжись в Telegram — обсудим детали и познакомимся</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-text">
-            <strong>Приходи на встречу</strong>
-            <p>Встречи чаще всего онлайн. Офлайн — в Омске, в кафе или в гостях</p>
-          </div>
-        </div>
-      </div>
-      <a href="https://t.me/plack14" target="_blank" rel="noopener" class="btn-tg">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.88 13.626l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.834.933z"/></svg>
-        Написать
-      </a>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <p>Клуб раскрасок · основан 20 июня 2025 · 
-      <p class="footer-sub">Сделано с 🎨 и 💜</p>
-    </div>
-  </footer>
-
+  <footer class="footer"><div class="container footer-inner"><a href="index.html" class="footer-mark">Клуб Раскрасок <span aria-hidden="true">✳</span></a><p>Основан 20 июня 2025 · Сделано с цветом и любовью</p></div></footer>
   <script src="main.js"></script>
-
-  <script>
-    // Навигация
-    const burger = document.getElementById('nav-burger');
-    const mobileMenu = document.getElementById('nav-mobile');
-    const nav = document.getElementById('nav');
-
-    burger.addEventListener('click', () => {
-      burger.classList.toggle('open');
-      mobileMenu.classList.toggle('open');
-    });
-
-    // Закрывать меню при клике на ссылку
-    document.querySelectorAll('.nav-mobile-link').forEach(link => {
-      link.addEventListener('click', () => {
-        burger.classList.remove('open');
-        mobileMenu.classList.remove('open');
-      });
-    });
-
-    // Тень при скролле
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 10);
-    });
-  </script>
 </body>
 </html>

@@ -6,7 +6,7 @@
   <title>Обзор · История одной встречи</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <style>
     .review-hero {
@@ -321,7 +321,7 @@
     }
   </style>
 </head>
-<body>
+<body class="review-page review-meeting">
 
   <section class="review-hero">
     <a href="index.html" class="review-hero-back">← Вернуться на главную</a>
@@ -346,7 +346,7 @@
         <span>🖌️</span>
         <div>
           <strong>Раскраска в процессе!</strong>
-          Мы только начали — фотографии появляются постепенно по мере того как раскрашиваем страницы. Заходи позже чтобы увидеть больше 🌸
+          Уже есть первые раскрашенные страницы — остальные добавляем постепенно. Заглядывай снова, чтобы увидеть продолжение 🌸
         </div>
       </div>
 
@@ -580,7 +580,7 @@
 
       grid.querySelectorAll('.gallery-item').forEach(function(item, index) {
         if (index >= photoCount) {
-          item.classList.add('empty');
+          item.remove();
           return;
         }
 
@@ -615,8 +615,13 @@
       });
     }
 
-    function openLightbox(src) {
+    function openLightbox(src, galleryName) {
+      const gallery = document.querySelector('.gallery-grid[data-gallery="' + galleryName + '"]');
+      allImages = gallery
+        ? [...gallery.querySelectorAll('.gallery-item[data-src]')].map(el => el.dataset.src)
+        : [];
       currentIndex = allImages.indexOf(src);
+      if (currentIndex < 0) return;
       showImage(currentIndex);
       document.getElementById('lightbox').classList.add('open');
       document.body.style.overflow = 'hidden';
@@ -637,7 +642,7 @@
     collectImages();
 
     document.querySelectorAll('.gallery-item[data-src]').forEach(el => {
-      el.addEventListener('click', () => openLightbox(el.dataset.src));
+      el.addEventListener('click', () => openLightbox(el.dataset.src, el.closest('.gallery-grid')?.dataset.gallery));
     });
 
     document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
@@ -674,5 +679,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   </script>
+  <script src="review-gallery.js"></script>
 </body>
 </html>

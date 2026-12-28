@@ -1,53 +1,86 @@
-// Intersection Observer for fade-in-up animations
-const observer = new IntersectionObserver(
-  (entries) => {
+// Мягкое появление блоков по мере прокрутки.
+const revealItems = document.querySelectorAll(
+  '.about-card, .book-card, .step, .naming-inner, .about-text, .gallery-card, .gallery-aside, .gallery-heading, .books-heading, .join-intro, .join-steps'
+);
+
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
         observer.unobserve(entry.target);
       }
     });
-  },
-  { threshold: 0.12 }
-);
+  }, { threshold: 0.12 });
 
-document.querySelectorAll(
-  '.about-card, .book-card, .step, .naming-inner, .about-text'
-).forEach((el) => {
-  el.classList.add('reveal');
-  observer.observe(el);
-});
+  revealItems.forEach((element) => {
+    element.classList.add('reveal');
+    observer.observe(element);
+  });
+} else {
+  revealItems.forEach((element) => element.classList.add('visible'));
+}
 
+// Раскрывающееся меню для телефона.
+const burger = document.getElementById('nav-burger');
+const mobileMenu = document.getElementById('nav-mobile');
+const nav = document.getElementById('nav');
 
-// Formspree success message
+function setMenuOpen(isOpen) {
+  if (!burger || !mobileMenu) return;
+  burger.classList.toggle('open', isOpen);
+  mobileMenu.classList.toggle('open', isOpen);
+  burger.setAttribute('aria-expanded', String(isOpen));
+  burger.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+}
+
+if (burger && mobileMenu) {
+  burger.addEventListener('click', () => {
+    setMenuOpen(burger.getAttribute('aria-expanded') !== 'true');
+  });
+
+  mobileMenu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setMenuOpen(false);
+  });
+}
+
+if (nav) {
+  const updateNavShadow = () => nav.classList.toggle('scrolled', window.scrollY > 10);
+  updateNavShadow();
+  window.addEventListener('scroll', updateNavShadow, { passive: true });
+}
+
+// Сообщение после отправки идеи названия.
 const form = document.querySelector('.name-form');
 if (form) {
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const btn = form.querySelector('.btn-submit');
-    btn.textContent = 'Отправляем...';
-    btn.disabled = true;
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = form.querySelector('.btn-submit');
+    button.textContent = 'Отправляем…';
+    button.disabled = true;
 
     try {
-      const res = await fetch(form.action, {
+      const response = await fetch(form.action, {
         method: 'POST',
         body: new FormData(form),
         headers: { Accept: 'application/json' },
       });
 
-      if (res.ok) {
-        form.innerHTML = `
-          <div style="text-align:center; color:#fff; padding:2rem 0;">
-            <div style="font-size:3rem; margin-bottom:1rem;">💌</div>
-            <p style="font-size:1.1rem; font-weight:700; color:#fff;">Спасибо! Твоё предложение получено.</p>
-            <p style="color:rgba(255,255,255,0.85); margin-top:0.5rem;">Мы выберем самое лучшее название ✨</p>
-          </div>`;
-      } else {
-        throw new Error('Ошибка');
-      }
+      if (!response.ok) throw new Error('Не удалось отправить форму');
+
+      form.innerHTML = `
+        <div class="form-success" role="status" aria-live="polite">
+          <div aria-hidden="true">💌</div>
+          <p>Спасибо! Твоя идея уже у нас.</p>
+          <span>Выберем самое классное название ✨</span>
+        </div>`;
     } catch {
-      btn.textContent = 'Попробуй ещё раз';
-      btn.disabled = false;
+      button.textContent = 'Не получилось — попробуй ещё раз';
+      button.disabled = false;
     }
   });
 }
