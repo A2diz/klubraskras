@@ -99,9 +99,9 @@ document.querySelector('.palette-add')?.addEventListener('click', () => {
   updateWheel();
 });
 
-document.querySelector('.palette-spin')?.addEventListener('click', (event) => {
-  const button = event.currentTarget;
-  button.disabled = true;
+function spinPalette() {
+  const spinButtons = [...document.querySelectorAll('.palette-spin, .palette-reset')];
+  spinButtons.forEach((button) => { button.disabled = true; });
   wheel?.classList.remove('spinning');
   void wheel?.offsetWidth;
   wheel?.classList.add('spinning');
@@ -119,9 +119,11 @@ document.querySelector('.palette-spin')?.addEventListener('click', (event) => {
     resultColors.push(colors);
     if (resultColors.length > 12) resultColors.shift();
     showPalette(colors, `${paletteMode === 'random' ? 'Случайные' : 'Сочетающиеся'} цвета · ${paletteSize}`);
-    button.disabled = false;
+    spinButtons.forEach((button) => { button.disabled = false; });
   }, 1800);
-});
+}
+document.querySelector('.palette-spin')?.addEventListener('click', spinPalette);
+document.querySelector('.palette-reset')?.addEventListener('click', spinPalette);
 
 document.querySelector('.palette-shades')?.addEventListener('click', () => {
   const color = palette[Math.floor(Math.random() * palette.length)];
