@@ -99,13 +99,15 @@ document.querySelector('.palette-add')?.addEventListener('click', () => {
   updateWheel();
 });
 
+let paletteSpinTimeout = null;
 function spinPalette() {
-  const spinButtons = [...document.querySelectorAll('.palette-spin, .palette-reset')];
-  spinButtons.forEach((button) => { button.disabled = true; });
+  const spinButton = document.querySelector('.palette-spin');
+  if (!spinButton) return;
+  spinButton.disabled = true;
   wheel?.classList.remove('spinning');
   void wheel?.offsetWidth;
   wheel?.classList.add('spinning');
-  window.setTimeout(() => {
+  paletteSpinTimeout = window.setTimeout(() => {
     const base = palette[Math.floor(Math.random() * palette.length)];
     let colors = paletteMode === 'random' ? randomPalette(paletteSize) : colorHarmony(base).slice(0, paletteSize);
     if (colors.join(',') === resultColors[resultColors.length - 1]?.join(',')) {
@@ -119,11 +121,19 @@ function spinPalette() {
     resultColors.push(colors);
     if (resultColors.length > 12) resultColors.shift();
     showPalette(colors, `${paletteMode === 'random' ? 'Случайные' : 'Сочетающиеся'} цвета · ${paletteSize}`);
-    spinButtons.forEach((button) => { button.disabled = false; });
+    spinButton.disabled = false;
+    paletteSpinTimeout = null;
   }, 1800);
 }
 document.querySelector('.palette-spin')?.addEventListener('click', spinPalette);
-document.querySelector('.palette-reset')?.addEventListener('click', spinPalette);
+document.querySelector('.palette-reset')?.addEventListener('click', () => {
+  if (paletteSpinTimeout) window.clearTimeout(paletteSpinTimeout);
+  paletteSpinTimeout = null;
+  document.querySelector('.palette-spin').disabled = false;
+  wheel?.classList.remove('spinning');
+  resultColors.length = 0;
+  result.textContent = 'Палитра сброшена. Нажми «Крутить колесо», когда захочешь выбрать новую.';
+});
 
 document.querySelector('.palette-shades')?.addEventListener('click', () => {
   const color = palette[Math.floor(Math.random() * palette.length)];
