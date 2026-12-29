@@ -855,7 +855,7 @@ body { padding-top: 60px; }
 .gallery-sample img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: 3px 10px 3px 10px; transition: transform .35s ease; }
 .gallery-sample:hover img { transform: scale(1.035); }
 .gallery-sample span { position: absolute; right: 8px; bottom: 6px; left: 8px; overflow: hidden; color: var(--plum-soft); font-size: .61rem; font-weight: 700; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
-.gallery-lightbox { position: fixed; width: min(92vw, 1100px); max-width: none; max-height: 92vh; padding: 2.6rem 1rem 1rem; border: 0; border-radius: 14px; background: #fffaf3; box-shadow: 0 24px 80px rgba(22,15,25,.38); }
+.gallery-lightbox { position: fixed; inset: 0; width: min(92vw, 1100px); max-width: none; max-height: 92vh; height: fit-content; overflow: auto; margin: auto; padding: 2.6rem 1rem 1rem; border: 0; border-radius: 14px; background: #fffaf3; box-shadow: 0 24px 80px rgba(22,15,25,.38); }
 .gallery-lightbox::backdrop { background: rgba(35,25,38,.78); backdrop-filter: blur(5px); }
 .gallery-lightbox img { display: block; max-width: 100%; max-height: calc(88vh - 3.5rem); margin: auto; object-fit: contain; }
 .gallery-lightbox-close { position: absolute; top: .35rem; right: .6rem; width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: #eee8db; color: var(--plum); font-size: 1.5rem; cursor: pointer; }
