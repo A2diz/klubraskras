@@ -181,80 +181,33 @@ let timerInterval = null;
 const timerDisplay = document.querySelector('.timer-display');
 const timerStatus = document.querySelector('.timer-status');
 const timerSoundButton = document.querySelector('.timer-sound');
+const fireAudio = document.querySelector('.fire-audio');
 let soundEnabled = true;
-let fireContext = null;
-let fireMaster = null;
-let crackleTimeout = null;
-function makeNoiseBuffer(context, seconds = 2) {
-  const buffer = context.createBuffer(1, context.sampleRate * seconds, context.sampleRate);
-  const samples = buffer.getChannelData(0);
-  for (let i = 0; i < samples.length; i += 1) samples[i] = Math.random() * 2 - 1;
-  return buffer;
-}
-function stopFireSound() {
-  if (crackleTimeout) clearTimeout(crackleTimeout);
-  crackleTimeout = null;
-  if (fireContext?.state === 'running') fireContext.suspend().catch(() => {});
-}
+if (fireAudio) fireAudio.volume = .55;
+function stopFireSound() { fireAudio?.pause(); }
 async function startFireSound() {
-  if (!soundEnabled) return;
-  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContextClass) {
-    timerStatus.textContent = 'Таймер работает, но браузер не поддерживает звук.';
-    return;
-  }
+  if (!soundEnabled || !fireAudio) return;
   try {
-    if (!fireContext) {
-      fireContext = new AudioContextClass();
-      fireMaster = fireContext.createGain();
-      fireMaster.gain.value = .62;
-      fireMaster.connect(fireContext.destination);
-      const noise = makeNoiseBuffer(fireContext);
-      const bed = fireContext.createBufferSource();
-      const low = fireContext.createBiquadFilter();
-      const bedGain = fireContext.createGain();
-      bed.buffer = noise;
-      bed.loop = true;
-      low.type = 'lowpass';
-      low.frequency.value = 380;
-      bedGain.gain.value = .035;
-      bed.connect(low).connect(bedGain).connect(fireMaster);
-      bed.start();
-      const crackle = () => {
-        if (!soundEnabled || fireContext.state !== 'running') return;
-        const duration = .025 + Math.random() * .055;
-        const source = fireContext.createBufferSource();
-        const band = fireContext.createBiquadFilter();
-        const envelope = fireContext.createGain();
-        const now = fireContext.currentTime;
-        source.buffer = noise;
-        source.playbackRate.value = .7 + Math.random() * 1.1;
-        band.type = 'bandpass';
-        band.frequency.value = 550 + Math.random() * 1700;
-        band.Q.value = .7 + Math.random() * 1.3;
-        envelope.gain.setValueAtTime(.0001, now);
-        envelope.gain.exponentialRampToValueAtTime(.025 + Math.random() * .07, now + .006);
-        envelope.gain.exponentialRampToValueAtTime(.0001, now + duration);
-        source.connect(band).connect(envelope).connect(fireMaster);
-        source.start(now);
-        source.stop(now + duration + .01);
-        crackleTimeout = window.setTimeout(() => { crackleTimeout = null; crackle(); }, 130 + Math.random() * 430);
-      };
-      fireContext._scheduleCrackle = crackle;
-    }
-    await fireContext.resume();
-    if (soundEnabled && !crackleTimeout) fireContext._scheduleCrackle?.();
+    await fireAudio.play();
   } catch {
-    timerStatus.textContent = 'Не удалось включить звук. Таймер продолжает работать.';
+    timerStatus.textContent = 'Не удалось включить звук костра. Проверь громкость устройства.';
   }
+}
+function paintSoundButton() {
+  if (!timerSoundButton) return;
+  timerSoundButton.classList.toggle('is-on', soundEnabled);
+  timerSoundButton.classList.toggle('is-off', !soundEnabled);
+  timerSoundButton.setAttribute('aria-pressed', String(soundEnabled));
+  timerSoundButton.setAttribute('aria-label', `${soundEnabled ? 'Выключить' : 'Включить'} звук костра`);
+  timerSoundButton.querySelector('span').textContent = `Костёр · ${soundEnabled ? 'включён' : 'выключен'}`;
 }
 timerSoundButton?.addEventListener('click', () => {
   soundEnabled = !soundEnabled;
-  timerSoundButton.setAttribute('aria-pressed', String(soundEnabled));
-  timerSoundButton.textContent = `Звук костра: ${soundEnabled ? 'вкл.' : 'выкл.'}`;
+  paintSoundButton();
   if (soundEnabled && timerInterval) startFireSound();
   else stopFireSound();
 });
+paintSoundButton();
 function paintTimer() {
   if (timerDisplay) timerDisplay.textContent = `${String(Math.floor(secondsRemaining / 60)).padStart(2,'0')}:${String(secondsRemaining % 60).padStart(2,'0')}`;
 }
