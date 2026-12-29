@@ -1,6 +1,6 @@
 // Мягкое появление блоков по мере прокрутки.
 const revealItems = document.querySelectorAll(
-  '.about-card, .book-card, .step, .naming-inner, .about-text, .gallery-card, .gallery-aside, .gallery-heading, .books-heading, .join-intro, .join-steps'
+  '.about-card, .book-card, .step, .naming-inner, .about-text, .gallery-card, .gallery-sample, .gallery-aside, .gallery-heading, .books-heading, .join-intro, .join-steps'
 );
 
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -83,4 +83,22 @@ if (form) {
       button.disabled = false;
     }
   });
+}
+
+// Увеличенный просмотр шести примеров на главной.
+const galleryLightbox = document.querySelector('.gallery-lightbox');
+if (galleryLightbox) {
+  const lightboxImage = galleryLightbox.querySelector('img');
+  document.querySelectorAll('.gallery-sample[data-lightbox-src]').forEach((sample) => {
+    sample.addEventListener('click', () => {
+      lightboxImage.src = sample.dataset.lightboxSrc;
+      lightboxImage.alt = sample.dataset.lightboxAlt || '';
+      galleryLightbox.showModal();
+    });
+  });
+  galleryLightbox.querySelector('.gallery-lightbox-close').addEventListener('click', () => galleryLightbox.close());
+  galleryLightbox.addEventListener('click', (event) => {
+    if (event.target === galleryLightbox) galleryLightbox.close();
+  });
+  galleryLightbox.addEventListener('close', () => { lightboxImage.src = ''; });
 }
