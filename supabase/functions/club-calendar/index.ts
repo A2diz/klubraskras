@@ -3,7 +3,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 const cors = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
 };
 
 function json(body: unknown, status = 200) {
@@ -46,7 +46,7 @@ Deno.serve(async (request) => {
     return json({ completions: data });
   }
 
-  if (request.method !== 'POST') return json({ error: 'Метод не поддерживается.' }, 405);
+  if (request.method !== 'POST' && request.method !== 'DELETE') return json({ error: 'Метод не поддерживается.' }, 405);
   let payload: { name?: unknown; password?: unknown; date?: unknown };
   try { payload = await request.json(); } catch { return json({ error: 'Проверь поля формы.' }, 400); }
   const name = typeof payload.name === 'string' ? payload.name.trim().slice(0, 40) : '';
@@ -56,6 +56,18 @@ Deno.serve(async (request) => {
     return json({ error: 'Укажи имя, пароль и день задания.' }, 400);
   }
   if (password !== sharedPassword) return json({ error: 'Пароль клуба не подошёл.' }, 401);
+
+  if (request.method === 'DELETE') {
+    const { error } = await supabase.from('club_calendar_completions')
+      .delete()
+      .eq('challenge_date', date)
+      .eq('participant_name', name);
+    if (error) {
+      console.error('Calendar deletion failed:', error);
+      return json({ error: 'Не получилось удалить отметку.' }, 500);
+    }
+    return json({ ok: true, name, date });
+  }
 
   const { error } = await supabase.from('club_calendar_completions').upsert({
     challenge_date: date,

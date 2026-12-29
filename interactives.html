@@ -28,16 +28,25 @@
     <section class="interactive-panel palette-panel" aria-labelledby="palette-title">
       <div class="interactive-panel-copy"><span class="tool-kicker">Крути и выбирай</span><h2 id="palette-title">Колесо палитр</h2><p>Добавляй любимые оттенки. Колесо соберёт из них новое сочетание, которое подойдёт для раскраски.</p>
         <div class="palette-add-row"><label class="sr-only" for="custom-color">Выбери собственный оттенок</label><input id="custom-color" type="color" value="#d8897b"><button type="button" class="palette-add">Добавить оттенок</button></div>
-        <div class="custom-colors" aria-label="Твои цвета"></div>
-        <div class="palette-actions"><button type="button" class="palette-spin btn-submit">Крутить колесо</button><button type="button" class="palette-shades btn-outline">Один цвет, много оттенков</button><button type="button" class="palette-dice btn-outline">🎲 Цвет кубика</button></div>
+        <div class="custom-colors" aria-label="Твои цвета"></div><p class="color-hint">Нажми на кружок — появится крестик, чтобы убрать цвет.</p>
+        <div class="palette-options">
+          <fieldset class="palette-choice"><legend>Сколько цветов</legend><div class="choice-row"><button type="button" class="palette-count" data-count="1" aria-pressed="false">1</button><button type="button" class="palette-count" data-count="3" aria-pressed="true">3</button><button type="button" class="palette-count" data-count="5" aria-pressed="false">5</button></div></fieldset>
+          <fieldset class="palette-choice"><legend>Какие цвета</legend><div class="choice-row"><button type="button" class="palette-mode" data-mode="harmonious" aria-pressed="true">Сочетающиеся</button><button type="button" class="palette-mode" data-mode="random" aria-pressed="false">Случайные</button></div></fieldset>
+        </div>
+        <div class="palette-actions"><button type="button" class="palette-spin btn-submit">Крутить колесо</button><button type="button" class="palette-shades btn-outline">Один цвет, много оттенков</button></div>
         <div class="palette-result" aria-live="polite">Нажми на колесо, чтобы получить палитру.</div>
       </div>
       <div class="wheel-wrap"><div class="color-wheel" role="img" aria-label="Колесо цветовых оттенков"><div class="wheel-center">✿</div></div><span class="wheel-pointer" aria-hidden="true">▼</span></div>
     </section>
 
+    <section class="interactive-panel dice-panel" aria-labelledby="dice-title">
+      <div><span class="tool-kicker">Брось и выбери</span><h2 id="dice-title">Кубик цвета</h2><p>Подбрось кубик: число подскажет номер предмета, а колесо выберет для него цвет.</p></div>
+      <div class="dice-box"><div class="dice-face" aria-label="Кубик ещё не бросали" aria-live="polite"><span></span></div><button type="button" class="dice-roll btn-submit">Бросить кубик</button><p class="dice-result" aria-live="polite">Ждёт первого броска.</p></div>
+    </section>
+
     <section class="interactive-panel timer-panel" aria-labelledby="timer-title">
       <div><span class="tool-kicker">Без спешки</span><h2 id="timer-title">Тихий час</h2><p>Пятнадцать минут для раскраски и отдыха от телефона.</p></div>
-      <div class="timer-box"><div class="timer-display" aria-live="off">15:00</div><div class="timer-controls"><button type="button" class="timer-start btn-submit">Начать</button><button type="button" class="timer-reset btn-outline">Сбросить</button></div><p class="timer-status" aria-live="polite">Когда захочешь, устройся поудобнее и нажми «Начать».</p></div>
+      <div class="timer-box"><div class="timer-display" aria-live="off">15:00</div><div class="timer-controls"><button type="button" class="timer-start btn-submit">Начать</button><button type="button" class="timer-reset btn-outline">Сбросить</button><button type="button" class="timer-sound btn-outline" aria-pressed="true">Звук костра: вкл.</button></div><p class="timer-status" aria-live="polite">Когда захочешь, устройся поудобнее и нажми «Начать».</p></div>
     </section>
 
     <section class="challenge-section" aria-labelledby="challenge-title"><span class="section-tag">Задания для живых встреч</span><h2 id="challenge-title">Выбери челлендж</h2><p>Нажми на карточку, чтобы открыть короткое описание задания.</p>

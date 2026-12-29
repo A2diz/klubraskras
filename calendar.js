@@ -81,7 +81,45 @@
       const label = document.createElement('strong');
       label.textContent = 'Уже выполнили:';
       list.append(label);
-      names.forEach((name) => { const chip = document.createElement('span'); chip.textContent = name; list.append(chip); });
+      names.forEach((name) => {
+        const item = document.createElement('div');
+        item.className = 'calendar-completion-item';
+        const chip = document.createElement('span');
+        chip.textContent = name;
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'calendar-completion-remove';
+        remove.textContent = '×';
+        remove.setAttribute('aria-label', `Удалить отметку ${name} за ${formatDate(selectedDate)}`);
+        remove.title = 'Удалить отметку';
+        remove.addEventListener('click', async () => {
+          const password = form.elements.password.value;
+          if (!password) {
+            status.textContent = 'Введи пароль, затем нажми × ещё раз.';
+            form.elements.password.focus();
+            return;
+          }
+          remove.disabled = true;
+          status.textContent = 'Удаляю отметку…';
+          try {
+            const response = await fetch(endpoint, {
+              method: 'DELETE',
+              headers: { apikey: config.publishableKey, 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name, password, date: dateKey(selectedDate) }),
+            });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || 'Не получилось удалить отметку.');
+            status.textContent = `Отметка ${name} удалена.`;
+            await loadCompletions();
+          } catch (error) {
+            status.textContent = error.message;
+          } finally {
+            remove.disabled = false;
+          }
+        });
+        item.append(chip, remove);
+        list.append(item);
+      });
     }
   }
 

@@ -3,7 +3,10 @@ const palette = [...paletteDefaults];
 const swatches = document.querySelector('.custom-colors');
 const wheel = document.querySelector('.color-wheel');
 const result = document.querySelector('.palette-result');
+const colorHint = document.querySelector('.color-hint');
 const resultColors = [];
+let paletteSize = 3;
+let paletteMode = 'harmonious';
 
 function updateWheel() {
   if (!wheel) return;
@@ -16,11 +19,15 @@ function updateWheel() {
     chip.type = 'button';
     chip.className = 'custom-color-chip';
     chip.style.setProperty('--chip-color', color);
-    chip.setAttribute('aria-label', `Удалить оттенок ${color} из колеса`);
-    chip.title = `${color} · нажми, чтобы убрать`;
+    chip.setAttribute('aria-label', `Убрать оттенок ${color}`);
+    chip.title = `${color} · нажми, чтобы убрать оттенок`;
     chip.addEventListener('click', () => {
-      if (palette.length <= 3) return;
+      if (palette.length <= 5) {
+        if (colorHint) colorHint.textContent = 'Оставь хотя бы 5 оттенков, чтобы собрать случайную палитру из пяти цветов.';
+        return;
+      }
       palette.splice(index, 1);
+      if (colorHint) colorHint.textContent = 'Наведи на цвет или выбери его клавишей Tab: появится крестик. Нажми, чтобы убрать.';
       updateWheel();
     });
     swatches.append(chip);
@@ -68,6 +75,24 @@ function showPalette(colors, label) {
   });
 }
 
+function randomPalette(count) {
+  const colors = [...palette];
+  for (let i = colors.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [colors[i], colors[j]] = [colors[j], colors[i]];
+  }
+  return colors.slice(0, count);
+}
+
+document.querySelectorAll('.palette-count').forEach((button) => button.addEventListener('click', () => {
+  paletteSize = Number(button.dataset.count);
+  document.querySelectorAll('.palette-count').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+}));
+document.querySelectorAll('.palette-mode').forEach((button) => button.addEventListener('click', () => {
+  paletteMode = button.dataset.mode;
+  document.querySelectorAll('.palette-mode').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+}));
+
 document.querySelector('.palette-add')?.addEventListener('click', () => {
   const input = document.querySelector('#custom-color');
   if (input && !palette.includes(input.value) && palette.length < 16) palette.push(input.value);
@@ -82,11 +107,18 @@ document.querySelector('.palette-spin')?.addEventListener('click', (event) => {
   wheel?.classList.add('spinning');
   window.setTimeout(() => {
     const base = palette[Math.floor(Math.random() * palette.length)];
-    let colors = colorHarmony(base);
-    if (colors.join(',') === resultColors[resultColors.length - 1]?.join(',')) colors = colorHarmony(palette[(palette.indexOf(base) + 1) % palette.length]);
+    let colors = paletteMode === 'random' ? randomPalette(paletteSize) : colorHarmony(base).slice(0, paletteSize);
+    if (colors.join(',') === resultColors[resultColors.length - 1]?.join(',')) {
+      colors = paletteMode === 'random'
+        ? randomPalette(paletteSize)
+        : colorHarmony(palette[(palette.indexOf(base) + 1) % palette.length]).slice(0, paletteSize);
+      if (paletteMode === 'random' && colors.join(',') === resultColors[resultColors.length - 1]?.join(',')) {
+        colors = [...colors.slice(1), colors[0]];
+      }
+    }
     resultColors.push(colors);
     if (resultColors.length > 12) resultColors.shift();
-    showPalette(colors, 'Палитра на сегодня');
+    showPalette(colors, `${paletteMode === 'random' ? 'Случайные' : 'Сочетающиеся'} цвета · ${paletteSize}`);
     button.disabled = false;
   }, 1800);
 });
@@ -101,10 +133,45 @@ document.querySelector('.palette-shades')?.addEventListener('click', () => {
   showPalette(tints, 'Пять оттенков одного цвета');
 });
 
-document.querySelector('.palette-dice')?.addEventListener('click', () => {
-  const number = Math.floor(Math.random() * 6) + 1;
-  const color = palette[Math.floor(Math.random() * palette.length)];
-  showPalette([color], `Кубик показал ${number} · цвет ${color.toUpperCase()}`);
+const diceFace = document.querySelector('.dice-face');
+const diceResult = document.querySelector('.dice-result');
+const diceColors = [
+  { name: 'Красный', hex: '#e53935' },
+  { name: 'Оранжевый', hex: '#fb8c00' },
+  { name: 'Жёлтый', hex: '#fdd835' },
+  { name: 'Зелёный', hex: '#43a047' },
+  { name: 'Голубой', hex: '#29b6f6' },
+  { name: 'Синий', hex: '#1e5bb8' },
+  { name: 'Фиолетовый', hex: '#8e44ad' },
+];
+let diceInterval = null;
+document.querySelector('.dice-roll')?.addEventListener('click', (event) => {
+  const button = event.currentTarget;
+  if (!diceFace || !diceResult) return;
+  button.disabled = true;
+  diceFace.classList.add('is-rolling');
+  diceResult.textContent = 'Кубик летит…';
+  clearInterval(diceInterval);
+  diceInterval = window.setInterval(() => { diceFace.textContent = String(Math.floor(Math.random() * 6) + 1); }, 85);
+  window.setTimeout(() => {
+    clearInterval(diceInterval);
+    diceInterval = null;
+    const number = Math.floor(Math.random() * 6) + 1;
+    const color = diceColors[Math.floor(Math.random() * diceColors.length)];
+    diceFace.classList.remove('is-rolling');
+    diceFace.textContent = String(number);
+    diceFace.setAttribute('aria-label', `Выпало ${number}`);
+    diceResult.replaceChildren(document.createTextNode(`Выпало ${number} · предмет №${number}. Цвет: `));
+    const swatch = document.createElement('span');
+    swatch.className = 'dice-result-color';
+    swatch.style.setProperty('--dice-color', color.hex);
+    swatch.setAttribute('aria-label', color.name);
+    swatch.title = color.name;
+    const colorName = document.createElement('span');
+    colorName.textContent = color.name;
+    diceResult.append(swatch, colorName);
+    button.disabled = false;
+  }, 1100);
 });
 
 updateWheel();
@@ -113,16 +180,93 @@ let secondsRemaining = 15 * 60;
 let timerInterval = null;
 const timerDisplay = document.querySelector('.timer-display');
 const timerStatus = document.querySelector('.timer-status');
+const timerSoundButton = document.querySelector('.timer-sound');
+let soundEnabled = true;
+let fireContext = null;
+let fireMaster = null;
+let crackleTimeout = null;
+function makeNoiseBuffer(context, seconds = 2) {
+  const buffer = context.createBuffer(1, context.sampleRate * seconds, context.sampleRate);
+  const samples = buffer.getChannelData(0);
+  for (let i = 0; i < samples.length; i += 1) samples[i] = Math.random() * 2 - 1;
+  return buffer;
+}
+function stopFireSound() {
+  if (crackleTimeout) clearTimeout(crackleTimeout);
+  crackleTimeout = null;
+  if (fireContext?.state === 'running') fireContext.suspend().catch(() => {});
+}
+async function startFireSound() {
+  if (!soundEnabled) return;
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) {
+    timerStatus.textContent = 'Таймер работает, но браузер не поддерживает звук.';
+    return;
+  }
+  try {
+    if (!fireContext) {
+      fireContext = new AudioContextClass();
+      fireMaster = fireContext.createGain();
+      fireMaster.gain.value = .62;
+      fireMaster.connect(fireContext.destination);
+      const noise = makeNoiseBuffer(fireContext);
+      const bed = fireContext.createBufferSource();
+      const low = fireContext.createBiquadFilter();
+      const bedGain = fireContext.createGain();
+      bed.buffer = noise;
+      bed.loop = true;
+      low.type = 'lowpass';
+      low.frequency.value = 380;
+      bedGain.gain.value = .035;
+      bed.connect(low).connect(bedGain).connect(fireMaster);
+      bed.start();
+      const crackle = () => {
+        if (!soundEnabled || fireContext.state !== 'running') return;
+        const duration = .025 + Math.random() * .055;
+        const source = fireContext.createBufferSource();
+        const band = fireContext.createBiquadFilter();
+        const envelope = fireContext.createGain();
+        const now = fireContext.currentTime;
+        source.buffer = noise;
+        source.playbackRate.value = .7 + Math.random() * 1.1;
+        band.type = 'bandpass';
+        band.frequency.value = 550 + Math.random() * 1700;
+        band.Q.value = .7 + Math.random() * 1.3;
+        envelope.gain.setValueAtTime(.0001, now);
+        envelope.gain.exponentialRampToValueAtTime(.025 + Math.random() * .07, now + .006);
+        envelope.gain.exponentialRampToValueAtTime(.0001, now + duration);
+        source.connect(band).connect(envelope).connect(fireMaster);
+        source.start(now);
+        source.stop(now + duration + .01);
+        crackleTimeout = window.setTimeout(() => { crackleTimeout = null; crackle(); }, 130 + Math.random() * 430);
+      };
+      fireContext._scheduleCrackle = crackle;
+    }
+    await fireContext.resume();
+    if (soundEnabled && !crackleTimeout) fireContext._scheduleCrackle?.();
+  } catch {
+    timerStatus.textContent = 'Не удалось включить звук. Таймер продолжает работать.';
+  }
+}
+timerSoundButton?.addEventListener('click', () => {
+  soundEnabled = !soundEnabled;
+  timerSoundButton.setAttribute('aria-pressed', String(soundEnabled));
+  timerSoundButton.textContent = `Звук костра: ${soundEnabled ? 'вкл.' : 'выкл.'}`;
+  if (soundEnabled && timerInterval) startFireSound();
+  else stopFireSound();
+});
 function paintTimer() {
   if (timerDisplay) timerDisplay.textContent = `${String(Math.floor(secondsRemaining / 60)).padStart(2,'0')}:${String(secondsRemaining % 60).padStart(2,'0')}`;
 }
 document.querySelector('.timer-start')?.addEventListener('click', (event) => {
   if (timerInterval) {
     clearInterval(timerInterval); timerInterval = null;
+    stopFireSound();
     event.currentTarget.textContent = 'Продолжить';
     timerStatus.textContent = 'Пауза. Можно продолжить, когда будешь готова.';
     return;
   }
+  startFireSound();
   event.currentTarget.textContent = 'Пауза';
   timerStatus.textContent = 'Хорошего тихого часа 🌿';
   timerInterval = setInterval(() => {
@@ -130,6 +274,7 @@ document.querySelector('.timer-start')?.addEventListener('click', (event) => {
     paintTimer();
     if (secondsRemaining <= 0) {
       clearInterval(timerInterval); timerInterval = null;
+      stopFireSound();
       event.currentTarget.textContent = 'Начать снова';
       timerStatus.textContent = 'Пятнадцать минут для себя — готово!';
     }
@@ -137,6 +282,7 @@ document.querySelector('.timer-start')?.addEventListener('click', (event) => {
 });
 document.querySelector('.timer-reset')?.addEventListener('click', () => {
   clearInterval(timerInterval); timerInterval = null; secondsRemaining = 15 * 60;
+  stopFireSound();
   paintTimer();
   const start = document.querySelector('.timer-start');
   if (start) start.textContent = 'Начать';

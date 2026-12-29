@@ -11,5 +11,5 @@ alter table public.club_calendar_completions enable row level security;
 -- The browser never accesses this table directly. The Edge Function reads and
 -- writes it with the server-side service role after checking the club password.
 revoke all on public.club_calendar_completions from anon, authenticated;
-grant select, insert, update on public.club_calendar_completions to service_role;
+grant select, insert, update, delete on public.club_calendar_completions to service_role;
 grant usage, select on sequence public.club_calendar_completions_id_seq to service_role;
