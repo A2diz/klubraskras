@@ -3,10 +3,17 @@ const { test, expect } = require('@playwright/test');
 const BASE_URL = 'https://a2diz.github.io/klubraskras';
 
 // ===== ССЫЛКИ И КНОПКИ =====
-test('Кнопка "Вступить в клуб" ведёт на секцию #join', async ({ page }) => {
+test('Кнопка «Порисуем вместе» ведёт к шагам вступления на главной', async ({ page }) => {
   await page.goto(BASE_URL);
   await page.click('a.btn-hero');
   await expect(page).toHaveURL(/#join/);
+});
+
+test('Страница про клуб открывается', async ({ page }) => {
+  await page.goto(`${BASE_URL}/about.html`);
+  await expect(page).toHaveTitle(/Про клуб/);
+  await expect(page.locator('h1')).toContainText('Маленький клуб');
+  await expect(page.locator('.club-about-cta')).toHaveAttribute('href', 'index.html#join');
 });
 
 test('Кнопка "Листать страницы" (книга 1) ведёт на review-tea.html', async ({ page }) => {
@@ -42,7 +49,7 @@ test('Ссылки "Купить на Ozon" ведут на ozon.ru', async ({ p
 
 test('Навигация — ссылки ведут на нужные секции', async ({ page }) => {
   await page.goto(BASE_URL);
-  const navLinks = ['#about', '#books', '#naming', '#join'];
+  const navLinks = ['about.html', '#gallery', '#calendar', '#books', '#naming', '#join'];
   for (const link of navLinks) {
     // Ссылки могут быть скрыты в мобильном меню — проверяем что они есть в DOM
     const count = await page.locator(`a[href="${link}"]`).count();
