@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf3">
+  <meta name="description" content="Колесо палитр, творческие задания и таймер тихого часа клуба раскрасок.">
+  <title>Интерактивы — Клуб раскрасок</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-page interactive-page">
+  <nav class="nav" id="nav" aria-label="Главная навигация">
+    <a href="index.html" class="nav-logo">Клуб <em>Раскрасок</em><span class="logo-sparkle" aria-hidden="true">✳</span></a>
+    <ul class="nav-links"><li><a href="index.html#about">Про клуб</a></li><li><a href="index.html#gallery">Наши работы</a></li><li><a href="index.html#calendar">Календарь</a></li><li><a href="index.html#books">Книги</a></li></ul>
+    <a class="nav-join" href="index.html#join">К нам <span aria-hidden="true">↗</span></a>
+    <button class="nav-burger" id="nav-burger" type="button" aria-label="Открыть меню" aria-controls="nav-mobile" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="nav-mobile" id="nav-mobile" aria-label="Мобильная навигация"><a href="index.html#about" class="nav-mobile-link">Про клуб</a><a href="index.html#calendar" class="nav-mobile-link">Календарь клуба</a><a href="index.html#join" class="nav-mobile-link">Вступить в клуб</a></div>
+  <main class="interactives-main container">
+    <a class="interactive-back" href="index.html">← На главную</a>
+    <span class="section-tag">Играем с цветом</span>
+    <h1>Интерактивы <em>клуба</em></h1>
+    <p class="interactive-intro">Выбирай палитру, бросай кубик или открывай челлендж для следующей встречи.</p>
+
+    <section class="interactive-panel palette-panel" aria-labelledby="palette-title">
+      <div class="interactive-panel-copy"><span class="tool-kicker">Крути и выбирай</span><h2 id="palette-title">Колесо палитр</h2><p>Добавляй любимые оттенки. Колесо соберёт из них новое сочетание, которое подойдёт для раскраски.</p>
+        <div class="palette-add-row"><label class="sr-only" for="custom-color">Выбери собственный оттенок</label><input id="custom-color" type="color" value="#d8897b"><button type="button" class="palette-add">Добавить оттенок</button></div>
+        <div class="custom-colors" aria-label="Твои цвета"></div>
+        <div class="palette-actions"><button type="button" class="palette-spin btn-submit">Крутить колесо</button><button type="button" class="palette-shades btn-outline">Один цвет, много оттенков</button><button type="button" class="palette-dice btn-outline">🎲 Цвет кубика</button></div>
+        <div class="palette-result" aria-live="polite">Нажми на колесо, чтобы получить палитру.</div>
+      </div>
+      <div class="wheel-wrap"><div class="color-wheel" role="img" aria-label="Колесо цветовых оттенков"><div class="wheel-center">✿</div></div><span class="wheel-pointer" aria-hidden="true">▼</span></div>
+    </section>
+
+    <section class="interactive-panel timer-panel" aria-labelledby="timer-title">
+      <div><span class="tool-kicker">Без спешки</span><h2 id="timer-title">Тихий час</h2><p>Пятнадцать минут для раскраски и отдыха от телефона.</p></div>
+      <div class="timer-box"><div class="timer-display" aria-live="off">15:00</div><div class="timer-controls"><button type="button" class="timer-start btn-submit">Начать</button><button type="button" class="timer-reset btn-outline">Сбросить</button></div><p class="timer-status" aria-live="polite">Когда захочешь, устройся поудобнее и нажми «Начать».</p></div>
+    </section>
+
+    <section class="challenge-section" aria-labelledby="challenge-title"><span class="section-tag">Задания для живых встреч</span><h2 id="challenge-title">Выбери челлендж</h2><p>Нажми на карточку, чтобы открыть короткое описание задания.</p>
+      <div class="challenge-cards">
+        <button type="button" class="challenge-card"><span>01</span><strong>Цвет дня</strong><small>Пусть колесо выберет цвет по настроению и раскрась им главный предмет.</small></button>
+        <button type="button" class="challenge-card"><span>02</span><strong>Поменялись палитрами</strong><small>Собери цвета для подруги, а она — для тебя. Раскрасьте с палитрами друг друга.</small></button>
+        <button type="button" class="challenge-card"><span>03</span><strong>Случайный предмет</strong><small>Брось кубик и раскрась предмет с выпавшим номером цветом из колеса.</small></button>
+        <button type="button" class="challenge-card"><span>04</span><strong>Чёрный контур</strong><small>Дополнительно обведи все контуры чёрным и посмотри, как изменится страница.</small></button>
+        <button type="button" class="challenge-card"><span>05</span><strong>До и после</strong><small>Сфотографируй лист до раскрашивания и после. Сравни и поделись снимками с клубом.</small></button>
+        <button type="button" class="challenge-card"><span>06</span><strong>Парная раскраска</strong><small>Обменяйтесь страницами или выберите друг другу части рисунка для раскрашивания.</small></button>
+        <button type="button" class="challenge-card"><span>07</span><strong>Раскраска наоборот</strong><small>Начни с фона и мелких деталей, а главных героев оставь напоследок.</small></button>
+        <button type="button" class="challenge-card"><span>08</span><strong>Один цвет, много оттенков</strong><small>Пусть колесо выберет цвет, а ты найди ему несколько светлых и тёмных тонов.</small></button>
+        <button type="button" class="challenge-card"><span>09</span><strong>Тихий час</strong><small>Включи таймер, отложи телефон и раскрашивай пятнадцать минут без спешки.</small></button>
+      </div>
+    </section>
+  </main>
+  <dialog class="challenge-dialog"><button type="button" class="challenge-dialog-close" aria-label="Закрыть">×</button><span class="tool-kicker">Идея для встречи</span><h2></h2><p></p></dialog>
+  <footer class="footer"><div class="container footer-inner"><a href="index.html" class="footer-mark">Клуб Раскрасок <span aria-hidden="true">✳</span></a><p>Основан 20 июня 2025 · Сделано с цветом и любовью</p></div></footer>
+  <script src="interactives.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

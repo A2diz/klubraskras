@@ -20,6 +20,8 @@
     <ul class="nav-links">
       <li><a href="#about">Про клуб</a></li>
       <li><a href="#gallery">Наши работы</a></li>
+      <li><a href="#calendar">Календарь</a></li>
+      <li><a href="interactives.html">Интерактивы</a></li>
       <li><a href="#books">Книги</a></li>
       <li><a href="#naming">Название</a></li>
     </ul>
@@ -32,6 +34,8 @@
   <div class="nav-mobile" id="nav-mobile" aria-label="Мобильная навигация">
     <a href="#about" class="nav-mobile-link">Про клуб</a>
     <a href="#gallery" class="nav-mobile-link">Наши работы</a>
+    <a href="#calendar" class="nav-mobile-link">Календарь клуба</a>
+    <a href="interactives.html" class="nav-mobile-link">Интерактивы</a>
     <a href="#books" class="nav-mobile-link">Книги</a>
     <a href="#naming" class="nav-mobile-link">Предложить название</a>
     <a href="#join" class="nav-mobile-link">Вступить в клуб</a>
@@ -105,6 +109,16 @@
       <img src="" alt="">
     </dialog>
 
+    <section class="club-calendar" id="calendar" aria-labelledby="calendar-title">
+      <div class="container">
+        <div class="section-heading calendar-heading"><div><span class="section-tag">Каждый день понемногу</span><h2 id="calendar-title">Календарь <em>клуба</em></h2></div><p>Выбирай день, смотри задание и раскрашивай в своём темпе.</p></div>
+        <div class="calendar-layout">
+          <article class="calendar-today"><span class="calendar-today-label">Задание дня</span><span class="calendar-date"></span><h3 class="calendar-task-title"></h3><p class="calendar-task-text"></p><form class="calendar-checkin"><label>Name<input name="name" maxlength="40" required autocomplete="name"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button class="btn-submit" type="submit">Отметить выполнение</button><p class="calendar-form-status" role="status" aria-live="polite"></p></form></article>
+          <div class="calendar-month"><div class="calendar-month-header"><button type="button" class="calendar-month-prev" aria-label="Предыдущий месяц">←</button><h3 class="calendar-month-title"></h3><button type="button" class="calendar-month-next" aria-label="Следующий месяц">→</button></div><div class="calendar-weekdays" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div class="calendar-days" role="group" aria-label="Дни месяца"></div><p class="calendar-completion-note" aria-live="polite">Загружаем отметки клуба…</p></div>
+        </div>
+      </div>
+    </section>
+
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="container about-layout">
         <div class="about-text reveal">
@@ -162,6 +176,8 @@
   </main>
 
   <footer class="footer"><div class="container footer-inner"><a href="index.html" class="footer-mark">Клуб Раскрасок <span aria-hidden="true">✳</span></a><p>Основан 20 июня 2025 · Сделано с цветом и любовью</p></div></footer>
+  <script src="calendar-config.js"></script>
+  <script src="calendar.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

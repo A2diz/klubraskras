@@ -953,7 +953,79 @@ body { padding-top: 60px; }
 .home-page .reveal { transform: translateY(22px); }
 .home-page .reveal.visible { transform: translateY(0); }
 
+/* Общий календарь на главной и страница интерактивов. */
+.club-calendar { padding: clamp(4rem, 8vw, 7rem) 0; background: #f0eee4; }
+.club-calendar .section-heading { margin-bottom: 2.3rem; }
+.calendar-layout { display: grid; grid-template-columns: minmax(260px,.8fr) minmax(0,1.2fr); gap: clamp(1rem,3vw,2rem); align-items: stretch; }
+.calendar-today,.calendar-month,.tool-card,.interactive-panel { padding: clamp(1.1rem,2.5vw,2rem); border: 1px solid rgba(69,51,75,.1); border-radius: 8px 22px 22px 22px; background: #fffdfa; box-shadow: 0 12px 34px rgba(69,51,75,.06); }
+.calendar-today { display: flex; flex-direction: column; align-items: flex-start; }
+.calendar-today-label,.tool-kicker { color: var(--coral); font-size: .65rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.calendar-date { margin-top: .45rem; color: var(--plum-soft); font-size: .8rem; }
+.calendar-today h3,.calendar-month h3,.tool-card h3 { margin: .5rem 0; color: var(--plum); font-family: 'Playfair Display',serif; font-size: 1.5rem; }
+.calendar-today p,.calendar-month p,.tool-card p { color: var(--plum-soft); font-size: .84rem; line-height: 1.6; }
+.calendar-today .calendar-task-text { width: 100%; margin: .75rem 0 .2rem; padding: 1rem 1.1rem; border-left: 3px solid var(--coral); border-radius: 0 12px 12px 0; background: #f5efe4; color: #45334b; font-size: .94rem; font-weight: 600; line-height: 1.75; }
+.calendar-month-header { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
+.calendar-month-header h3 { margin: 0; text-transform: capitalize; text-align: center; }
+.calendar-month-header button { width: 2.3rem; height: 2.3rem; border: 1px solid rgba(69,51,75,.14); border-radius: 50%; background: #f4f0e7; color: var(--plum); cursor: pointer; }
+.calendar-weekdays,.calendar-days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: .35rem; margin-top: 1rem; text-align: center; }
+.calendar-weekdays span { color: var(--plum-soft); font-size: .65rem; font-weight: 700; }
+.calendar-day-empty { min-height: 2.4rem; }
+.calendar-day { position: relative; min-height: 2.4rem; border: 1px solid transparent; border-radius: 9px; background: #f5f1e9; color: var(--plum); cursor: pointer; }
+.calendar-day:hover,.calendar-day.is-selected { border-color: var(--coral); background: #f8e7df; }
+.calendar-day.is-today { box-shadow: inset 0 0 0 1px var(--plum-soft); font-weight: 700; }
+.calendar-day.has-completions::after { position: absolute; right: 5px; bottom: 4px; width: 5px; height: 5px; border-radius: 50%; background: #90a987; content: ''; }
+.calendar-completion-note,.calendar-data-note { margin-top: 1rem; font-size: .72rem !important; }
+.calendar-completions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .6rem; color: var(--plum-soft); font-size: .7rem; }
+.calendar-completions strong { width: 100%; }
+.calendar-completions span { padding: .25rem .55rem; border-radius: 99px; background: #e7eddf; color: #53664d; }
+.calendar-checkin { display: grid; gap: .65rem; width: 100%; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid rgba(69,51,75,.1); }
+.calendar-checkin label { display: grid; gap: .3rem; color: var(--plum-soft); font-size: .7rem; font-weight: 700; }
+.calendar-checkin input { width: 100%; padding: .65rem .75rem; border: 1px solid rgba(69,51,75,.16); border-radius: 8px; background: #fff; color: var(--plum); font: inherit; }
+.calendar-checkin .btn-submit { width: 100%; margin-top: .15rem; }
+.calendar-form-status { min-height: 1.1em; margin: 0 !important; font-size: .7rem !important; }
+.interactive-page { min-height: 100vh; }
+.interactives-main { padding-top: 5.5rem; padding-bottom: 5rem; }
+.interactive-back { display: inline-block; margin-bottom: 2rem; color: var(--plum-soft); font-size: .82rem; }
+.interactives-main h1,.interactives-main h2 { color: var(--plum); font-family: 'Playfair Display',serif; }
+.interactives-main h1 { margin: .65rem 0 .6rem; font-size: clamp(2.8rem,7vw,5rem); line-height: 1.05; }
+.interactives-main h1 em,.interactives-main h2 em { color: var(--coral); font-weight: 500; }
+.interactive-intro { max-width: 600px; color: var(--plum-soft); }
+.interactive-panel { display: grid; grid-template-columns: 1fr minmax(180px,.7fr); align-items: center; gap: 2rem; margin-top: 2rem; padding: clamp(1.3rem,4vw,3rem); }
+.interactive-panel h2,.challenge-section h2 { margin: .4rem 0 .7rem; font-size: clamp(1.8rem,3vw,2.6rem); }
+.interactive-panel p,.challenge-section > p { color: var(--plum-soft); line-height: 1.65; }
+.palette-add-row,.palette-actions,.timer-controls { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1rem; }
+.palette-add-row input { width: 3rem; height: 2.7rem; padding: .2rem; border: 1px solid rgba(69,51,75,.15); border-radius: 8px; background: #fff; cursor: pointer; }
+.palette-add,.timer-controls button,.palette-actions button { padding: .65rem .85rem; border: 1px solid rgba(69,51,75,.14); border-radius: 999px; background: #f2eee5; color: var(--plum); font: inherit; font-size: .75rem; cursor: pointer; }
+.palette-actions .btn-submit,.timer-controls .btn-submit { border-color: transparent; background: var(--plum); color: #fff; }
+.custom-colors { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; }
+.custom-color-chip { width: 1.7rem; height: 1.7rem; border: 2px solid #fff; border-radius: 50%; background: var(--chip-color); box-shadow: 0 0 0 1px rgba(69,51,75,.14); cursor: pointer; }
+.wheel-wrap { position: relative; display: grid; justify-items: center; padding: .5rem; }
+.color-wheel { position: relative; width: min(100%,240px); aspect-ratio: 1; border: 7px solid #fff; border-radius: 50%; box-shadow: 0 14px 38px rgba(69,51,75,.16); transition: transform 1.8s cubic-bezier(.13,.76,.2,1); }
+.color-wheel.spinning { transform: rotate(1620deg); }
+.wheel-center { position: absolute; inset: 38%; display: grid; place-items: center; border: 4px solid white; border-radius: 50%; background: #fffaf3; color: var(--coral); font-size: 1.6rem; }
+.wheel-pointer { position: absolute; top: -.4rem; left: 50%; color: var(--plum); transform: translateX(-50%); }
+.palette-result { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; min-height: 2.5rem; margin-top: 1rem; color: var(--plum-soft); font-size: .8rem; }
+.palette-result strong { width: 100%; color: var(--plum); }
+.result-swatch { display: inline-flex; align-items: end; min-width: 4.5rem; height: 3.5rem; padding: .3rem; border: 2px solid white; border-radius: 7px; background: var(--swatch-color); color: rgba(30,25,31,.72); font-size: .58rem; font-weight: 700; box-shadow: 0 2px 10px rgba(69,51,75,.12); }
+.timer-panel { grid-template-columns: 1fr 1fr; }
+.timer-display { color: var(--plum); font-family: 'Playfair Display',serif; font-size: clamp(3rem,8vw,5rem); font-variant-numeric: tabular-nums; text-align: center; }
+.timer-status { min-height: 1.4em; margin: .5rem 0 0; text-align: center; }
+.challenge-section { margin-top: 4rem; }
+.challenge-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem; margin-top: 1.5rem; }
+.challenge-card { display: grid; gap: .4rem; min-height: 150px; padding: 1.1rem; border: 1px solid rgba(69,51,75,.1); border-radius: 8px 18px 18px 18px; background: #fffdfa; color: var(--plum); text-align: left; cursor: pointer; transition: transform .2s ease,box-shadow .2s ease; }
+.challenge-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(69,51,75,.1); }
+.challenge-card > span { color: var(--coral); font-size: .65rem; font-weight: 700; letter-spacing: .1em; }
+.challenge-card strong { font-family: 'Playfair Display',serif; font-size: 1.15rem; }
+.challenge-card small { color: var(--plum-soft); font-size: .73rem; line-height: 1.5; }
+.challenge-dialog { position: fixed; max-width: min(90vw,520px); padding: 2rem; border: 1px solid rgba(69,51,75,.12); border-radius: 12px 24px 24px; background: #fffaf3; color: var(--plum); box-shadow: 0 20px 70px rgba(22,15,25,.32); }
+.challenge-dialog::backdrop { background: rgba(35,25,38,.68); backdrop-filter: blur(4px); }
+.challenge-dialog h2 { margin: .5rem 0; font-family: 'Playfair Display',serif; }
+.challenge-dialog p { color: var(--plum-soft); line-height: 1.6; }
+.challenge-dialog-close { position: absolute; top: .4rem; right: .5rem; width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: #eee8db; color: var(--plum); font-size: 1.35rem; cursor: pointer; }
+
 @media (max-width: 900px) {
+  .calendar-layout { grid-template-columns: 1fr 1fr; }
+  .interactive-panel { grid-template-columns: 1fr minmax(150px,.55fr); gap: 1rem; }
   .home-page .hero-layout { grid-template-columns: .95fr 1.05fr; gap: 2rem; padding-top: 4rem; }
   .home-page .hero-art { min-height: 420px; }
   .gallery-grid.gallery-collage { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -964,6 +1036,12 @@ body { padding-top: 60px; }
   .aside-color-dots { margin: 0; }
 }
 @media (max-width: 768px) {
+  .calendar-layout { grid-template-columns: 1fr; }
+  .interactive-panel { grid-template-columns: 1fr; }
+  .wheel-wrap { grid-row: 1; }
+  .color-wheel { width: min(60vw,220px); }
+  .challenge-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .interactives-main { padding-top: 5rem; }
   .home-page { padding-top: 66px; }
   .home-page .nav { height: 66px; }
   .home-page .nav-links, .home-page .nav-join { display: none; }
@@ -984,6 +1062,13 @@ body { padding-top: 60px; }
   .join-intro > p { max-width: 500px; }
 }
 @media (max-width: 560px) {
+  .calendar-weekdays,.calendar-days { gap: .2rem; }
+  .calendar-day,.calendar-day-empty { min-height: 2.1rem; }
+  .calendar-today,.calendar-month,.interactive-panel { padding: 1rem; }
+  .calendar-month-header h3 { font-size: 1.15rem; }
+  .palette-actions { align-items: stretch; flex-direction: column; }
+  .palette-actions button { width: 100%; }
+  .challenge-cards { grid-template-columns: 1fr; }
   .home-page .container { padding-inline: 1.25rem; }
   .home-page .nav { padding-inline: 1.25rem; }
   .home-page .hero-layout { padding-top: 3.4rem; }
