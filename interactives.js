@@ -34,29 +34,55 @@ function updateWheel() {
   });
 }
 
-function colorHarmony(base) {
-  const hsl = (hex) => {
-    const n = Number.parseInt(hex.slice(1), 16);
-    const r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
-    const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
-    let h = 0;
-    if (d) h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
-    h = (h * 60 + 360) % 360;
-    const l = (max + min) / 2;
-    const s = d ? d / (1 - Math.abs(2 * l - 1)) : .25;
-    return { h, s, l };
-  };
-  const hex = (h, s, l) => {
-    const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2;
-    const [r, g, b] = h < 60 ? [c,x,0] : h < 120 ? [x,c,0] : h < 180 ? [0,c,x] : h < 240 ? [0,x,c] : h < 300 ? [x,0,c] : [c,0,x];
-    return `#${[r,g,b].map(v => Math.round((v + m) * 255).toString(16).padStart(2,'0')).join('')}`;
-  };
-  const origin = hsl(base);
-  const patterns = [[0, 30, -30, 150, 210], [0, 20, -20, 180, 160], [0, 60, -60, 180, 200]];
-  const offsets = patterns[Math.floor(Math.random() * patterns.length)];
-  const tones = [.43, .52, .61, .69, .77];
-  const colors = offsets.map((offset, i) => hex((origin.h + offset + 360) % 360, Math.min(.75, Math.max(.32, origin.s + (Math.random() - .5) * .18)), tones[i]));
-  return [...new Set(colors)];
+function colorHsl(hex) {
+  const n = Number.parseInt(hex.slice(1), 16);
+  const r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+  let h = 0;
+  if (d) h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return { h: (h * 60 + 360) % 360, s: d ? d / (1 - Math.abs(2 * ((max + min) / 2) - 1)) : 0, l: (max + min) / 2 };
+}
+
+function hueDistance(a, b) {
+  const distance = Math.abs(a - b);
+  return Math.min(distance, 360 - distance);
+}
+
+function harmoniousPalette(count) {
+  if (count === 1) {
+    const previous = resultColors.at(-1)?.[0];
+    const alternatives = palette.filter((color) => color !== previous);
+    return [alternatives[Math.floor(Math.random() * alternatives.length)] || randomPalette(1)[0]];
+  }
+  const patterns = count === 3
+    ? [[0, 30, -30], [0, 120, 240], [0, 180, 30]]
+    : [[0, 30, -30, 150, 210], [0, 20, -20, 180, 160], [0, 60, -60, 180, 200]];
+  const idealDistances = patterns.map((pattern) => pattern.flatMap((hue, i) => pattern.slice(i + 1).map((next) => hueDistance((hue + 360) % 360, (next + 360) % 360))).sort((a, b) => a - b));
+  const hsl = palette.map(colorHsl);
+  const groups = [];
+  function collect(start, chosen) {
+    if (chosen.length === count) {
+      const actual = chosen.flatMap((index, i) => chosen.slice(i + 1).map((next) => hueDistance(hsl[index].h, hsl[next].h))).sort((a, b) => a - b);
+      const hueScore = Math.min(...idealDistances.map((ideal) => actual.reduce((sum, distance, i) => sum + Math.abs(distance - ideal[i]), 0)));
+      const lights = chosen.map((index) => hsl[index].l);
+      const score = hueScore + (Math.max(...lights) - Math.min(...lights)) * 12;
+      groups.push({ chosen: [...chosen], score });
+      return;
+    }
+    for (let index = start; index <= palette.length - (count - chosen.length); index += 1) {
+      chosen.push(index);
+      collect(index + 1, chosen);
+      chosen.pop();
+    }
+  }
+  collect(0, []);
+  const bestScore = Math.min(...groups.map((group) => group.score));
+  let candidates = groups.filter((group) => group.score <= bestScore + (count === 3 ? 24 : 48));
+  const previousKey = resultColors.at(-1)?.slice().sort().join('|');
+  const different = candidates.filter((group) => group.chosen.map((index) => palette[index]).sort().join('|') !== previousKey);
+  if (different.length) candidates = different;
+  const selected = candidates[Math.floor(Math.random() * candidates.length)];
+  return selected.chosen.map((index) => palette[index]);
 }
 
 function showPalette(colors, label) {
@@ -108,14 +134,15 @@ function spinPalette() {
   void wheel?.offsetWidth;
   wheel?.classList.add('spinning');
   paletteSpinTimeout = window.setTimeout(() => {
-    const base = palette[Math.floor(Math.random() * palette.length)];
-    let colors = paletteMode === 'random' ? randomPalette(paletteSize) : colorHarmony(base).slice(0, paletteSize);
-    if (colors.join(',') === resultColors[resultColors.length - 1]?.join(',')) {
-      colors = paletteMode === 'random'
-        ? randomPalette(paletteSize)
-        : colorHarmony(palette[(palette.indexOf(base) + 1) % palette.length]).slice(0, paletteSize);
-      if (paletteMode === 'random' && colors.join(',') === resultColors[resultColors.length - 1]?.join(',')) {
-        colors = [...colors.slice(1), colors[0]];
+    let colors = paletteMode === 'random' ? randomPalette(paletteSize) : harmoniousPalette(paletteSize);
+    const previous = resultColors[resultColors.length - 1];
+    if (colors.join(',') === previous?.join(',')) {
+      if (paletteMode === 'random' && paletteSize === 1) {
+        const alternatives = palette.filter((color) => color !== previous[0]);
+        colors = [alternatives[Math.floor(Math.random() * alternatives.length)] || previous[0]];
+      } else {
+        colors = paletteMode === 'random' ? randomPalette(paletteSize) : harmoniousPalette(paletteSize);
+        if (colors.join(',') === previous?.join(',')) colors = [...colors.slice(1), colors[0]];
       }
     }
     resultColors.push(colors);
@@ -136,13 +163,12 @@ document.querySelector('.palette-reset')?.addEventListener('click', () => {
 });
 
 document.querySelector('.palette-shades')?.addEventListener('click', () => {
-  const color = palette[Math.floor(Math.random() * palette.length)];
-  const n = Number.parseInt(color.slice(1), 16), r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255;
-  const tints = [.25, .1, 0, -.12, -.24].map((shift) => {
-    const mix = shift >= 0 ? 255 : 0, amount = Math.abs(shift);
-    return `#${[r,g,b].map(v => Math.round(v * (1 - amount) + mix * amount).toString(16).padStart(2,'0')).join('')}`;
-  });
-  showPalette(tints, 'Пять оттенков одного цвета');
+  const shadeGroups = palette.map((base) => palette.filter((color) => hueDistance(colorHsl(base).h, colorHsl(color).h) <= 35));
+  const largestGroupSize = Math.max(...shadeGroups.map((group) => group.length));
+  const largestGroups = shadeGroups.filter((group) => group.length === largestGroupSize);
+  const shades = largestGroups[Math.floor(Math.random() * largestGroups.length)]
+    .sort((a, b) => colorHsl(a).l - colorHsl(b).l);
+  showPalette(shades, `Оттенки из колеса · ${shades.length}`);
 });
 
 const diceFace = document.querySelector('.dice-face');
